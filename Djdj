@@ -1,0 +1,52 @@
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local LocalPlayer = Players.LocalPlayer
+local Character = LocalPlayer.Character or LocalPlayer.CharacterAdded:Wait()
+
+local noclip = false
+
+-- Create GUI
+local ScreenGui = Instance.new("ScreenGui", LocalPlayer:WaitForChild("PlayerGui"))
+
+-- Noclip Button
+local Button = Instance.new("TextButton", ScreenGui)
+Button.Size = UDim2.new(0, 120, 0, 50)
+Button.Position = UDim2.new(0.05, 0, 0.85, 0) -- bottom left corner
+Button.BackgroundColor3 = Color3.fromRGB(45, 45, 45)
+Button.TextColor3 = Color3.fromRGB(255, 255, 255)
+Button.Text = "Noclip: OFF"
+Button.TextScaled = true
+Button.BackgroundTransparency = 0.2
+Button.BorderSizePixel = 2
+
+-- Close (X) Button
+local Close = Instance.new("TextButton", ScreenGui)
+Close.Size = UDim2.new(0, 30, 0, 30)
+Close.Position = UDim2.new(0.05, 120, 0.85, 0) -- right of noclip button
+Close.BackgroundColor3 = Color3.fromRGB(200, 50, 50)
+Close.TextColor3 = Color3.fromRGB(255, 255, 255)
+Close.Text = "X"
+Close.TextScaled = true
+Close.BorderSizePixel = 2
+
+-- Toggle noclip
+Button.MouseButton1Click:Connect(function()
+    noclip = not noclip
+    Button.Text = "Noclip: " .. (noclip and "ON" or "OFF")
+end)
+
+-- Close GUI
+Close.MouseButton1Click:Connect(function()
+    ScreenGui:Destroy()
+end)
+
+-- Loop for noclip
+RunService.Stepped:Connect(function()
+    if noclip and Character then
+        for _, part in pairs(Character:GetDescendants()) do
+            if part:IsA("BasePart") then
+                part.CanCollide = false
+            end
+        end
+    end
+end)
